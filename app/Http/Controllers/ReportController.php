@@ -96,10 +96,32 @@ class ReportController extends Controller
             'laporan_barang_keluar.xlsx'
         );
     }
-    public function exportStockInPdf()
+    public function exportStockInPdf(Request $request)
     {
-        $stockIns = StockIn::with('product')
-            ->get();
+     
+        $query = StockIn::with('product');
+
+        if ($request->start_date) {
+
+            $query->whereDate(
+                'transaction_date',
+                '>=',
+                $request->start_date
+            );
+
+        }
+
+        if ($request->end_date) {
+
+            $query->whereDate(
+                'transaction_date',
+                '<=',
+                $request->end_date
+            );
+
+        }
+
+        $stockIns = $query->get();
 
         $pdf = Pdf::loadView(
             'reports.pdf.stock-in',
@@ -110,10 +132,27 @@ class ReportController extends Controller
             'laporan_barang_masuk.pdf'
         );
     }
-    public function exportStockOutPdf()
+    public function exportStockOutPdf(Request $request)
         {
-            $stockOuts = StockOut::with('product')
-                ->get();
+            $query = StockOut::with('product');
+
+            if ($request->start_date) {
+                $query->whereDate(
+                    'transaction_date',
+                    '>=',
+                    $request->start_date
+                );
+            }
+
+            if ($request->end_date) {
+                $query->whereDate(
+                    'transaction_date',
+                    '<=',
+                    $request->end_date
+                );
+            }
+
+            $stockOuts = $query->get();
 
             $pdf = Pdf::loadView(
                 'reports.pdf.stock-out',
@@ -124,20 +163,58 @@ class ReportController extends Controller
                 'laporan_barang_keluar.pdf'
             );
         }
-    public function printStockIn()
+    public function printStockIn(Request $request)
     {
-        $stockIns = StockIn::with('product')
-            ->get();
+       $query = StockIn::with('product');
+
+        if ($request->start_date) {
+
+            $query->whereDate(
+                'transaction_date',
+                '>=',
+                $request->start_date
+            );
+
+        }
+
+        if ($request->end_date) {
+
+            $query->whereDate(
+                'transaction_date',
+                '<=',
+                $request->end_date
+            );
+
+        }
+
+    $stockIns = $query->get();
 
         return view(
             'reports.print.stock-in',
             compact('stockIns')
         );
     }
-    public function printStockOut()
+    public function printStockOut(Request $request)
     {
-        $stockOuts = StockOut::with('product')
-            ->get();
+        $query = StockOut::with('product');
+
+        if ($request->start_date) {
+            $query->whereDate(
+                'transaction_date',
+                '>=',
+                $request->start_date
+            );
+        }
+
+        if ($request->end_date) {
+            $query->whereDate(
+                'transaction_date',
+                '<=',
+                $request->end_date
+            );
+        }
+
+        $stockOuts = $query->get();
 
         return view(
             'reports.print.stock-out',

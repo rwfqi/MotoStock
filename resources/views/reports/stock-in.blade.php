@@ -6,21 +6,21 @@
 
     <div class="mb-4">
 
-        <a href="{{ route('reports.stock-in.export') }}"
+        <a href="{{ route('reports.stock-in.export'), request()->query()) }}"
         class="bg-green-600 text-white px-4 py-2 rounded-lg">
 
             Export Excel
 
         </a>
 
-        <a href="{{ route('reports.stock-in.pdf') }}"
+        <a href="{{ route('reports.stock-in.pdf'), request()->query()) }}"
         class="bg-red-600 text-white px-4 py-2 rounded-lg">
 
              Export PDF
 
         </a>
 
-        <a href="{{ route('reports.stock-in.print') }}"
+        <a href="{{ route('reports.stock-in.print'), request()->query()) }}"
         target="_blank"
         class="bg-slate-700 text-white px-4 py-2 rounded-lg">
 
