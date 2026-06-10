@@ -11,28 +11,6 @@
 
             @csrf
 
-            <!-- Kode Barang -->
-            <div class="mb-4">
-
-                <label class="block mb-2 font-medium">
-                    Kode Barang
-                </label>
-
-                <input
-                    type="text"
-                    name="product_code"
-                    value="{{ old('product_code') }}"
-                    class="w-full border rounded-lg p-3"
-                >
-
-                @error('product_code')
-                    <p class="text-red-500 text-sm">
-                        {{ $message }}
-                    </p>
-                @enderror
-
-            </div>
-
             <!-- Nama Barang -->
             <div class="mb-4">
 
@@ -125,29 +103,6 @@
                     readonly
                     class="w-full bg-gray-200 border rounded-lg p-3"
                 >
-
-            </div>
-
-            <!-- Status -->
-            <div class="mb-6">
-
-                <label class="block mb-2 font-medium">
-                    Status
-                </label>
-
-                <select
-                    name="status"
-                    class="w-full border rounded-lg p-3">
-
-                    <option value="available">
-                        Tersedia
-                    </option>
-
-                    <option value="unavailable">
-                        Tidak Tersedia
-                    </option>
-
-                </select>
 
             </div>
 

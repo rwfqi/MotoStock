@@ -23,6 +23,7 @@ class CategoryController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|max:100',
+            'code' => 'required|max:10|unique:categories,code',
             'description' => 'nullable'
         ]); 
 
@@ -46,6 +47,7 @@ class CategoryController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|max:100',
+            'code' => 'required|max:10|unique:categories,code,' . $category->id,
             'description' => 'nullable'
         ]);
 

@@ -9,6 +9,7 @@ use App\Models\StockOut;
 use App\Models\Category;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
+use App\Models\User;
 
 class DashboardController extends Controller
 {
@@ -21,6 +22,8 @@ class DashboardController extends Controller
         $totalStockIn = StockIn::sum('quantity');
 
         $totalStockOut = StockOut::sum('quantity');
+
+        $totalUsers = User::count();
 
         $totalTransactions =
             StockIn::count() + StockOut::count();
@@ -70,6 +73,11 @@ class DashboardController extends Controller
 
         $topProducts = Product::orderByDesc('stock')
         ->orderByDesc('stock')
+        ->take(5)
+        ->get();
+
+        $lowStockProducts = Product::with('category')
+        ->orderBy('stock')
         ->take(5)
         ->get();
 
@@ -165,10 +173,12 @@ class DashboardController extends Controller
                 'lowStockItems',
                 'recentTransactions',
                 'topProducts',
+                'lowStockProducts',
                 'months',
                 'monthlyStockIn',
                 'monthlyStockOut',
-                'activities'
+                'activities',
+                'totalUsers'
             )
             
         );

@@ -123,40 +123,72 @@
                     Ringkasan
                 </h3>
 
-                <div class="space-y-4">
+                <div class="space-y-5">
+
+    <div>
+        <p class="text-gray-500">
+            Total Barang
+        </p>
+
+        <p class="font-bold text-xl">
+            {{ $totalProducts }}
+        </p>
+    </div>
+
+    <div>
+        <p class="text-gray-500">
+            Total Kategori
+        </p>
+
+        <p class="font-bold text-xl">
+            {{ $totalCategories }}
+        </p>
+    </div>
+
+    <div>
+        <p class="text-gray-500">
+            Barang Stok Rendah
+        </p>
+
+        <p class="font-bold text-xl text-red-500">
+            {{ $lowStockItems->count() }}
+                        </p>
+                    </div>
+
+                    <hr>
 
                     <div>
                         <p class="text-gray-500">
-                            Total Barang
+                            Total User
                         </p>
 
-                        <p class="font-bold text-xl">
-                            {{ $totalProducts }}
+                        <p class="font-bold text-xl text-blue-600">
+                            {{ $totalUsers }}
                         </p>
                     </div>
 
                     <div>
                         <p class="text-gray-500">
-                            Total Kategori
+                            Admin
                         </p>
 
-                        <p class="font-bold text-xl">
-                            {{ $totalCategories }}
+                        <p class="font-bold text-xl text-green-600">
+                            {{ \App\Models\User::where('role', 'admin')->count() }}
                         </p>
                     </div>
 
                     <div>
                         <p class="text-gray-500">
-                            Barang Stok Rendah
+                            User
                         </p>
 
-                        <p class="font-bold text-xl text-red-500">
-                            {{ $lowStockItems->count() }}
+                        <p class="font-bold text-xl text-orange-500">
+                            {{ \App\Models\User::where('role', 'user')->count() }}
                         </p>
                     </div>
 
                 </div>
-
+                
             </div>
 
         </div>
@@ -164,7 +196,7 @@
     </div>
 
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6">
+    <div class="grid grid-cols-1 xl:grid-cols-4 gap-6 mt-6">
 
         {{-- TRANSAKSI TERAKHIR --}}
         <div class="lg:col-span-2">
@@ -276,7 +308,7 @@
             <div class="bg-white rounded-xl shadow p-6">
 
                 <h3 class="font-bold text-xl mb-4">
-                    Top 5 Produk
+                    Top 5 Stok Terbanyak
                 </h3>
 
                 <div class="space-y-4">
@@ -298,7 +330,56 @@
                             </div>
 
                             <div
-                                class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full font-semibold">
+                                class="bg-green-100 text-green-700 px-3 py-1 rounded-full font-semibold">
+
+                                {{ $product->stock }}
+
+                            </div>
+
+                        </div>
+
+                    @empty
+
+                        <p class="text-gray-500">
+                            Belum ada data barang.
+                        </p>
+
+                    @endforelse
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div>
+
+            <div class="bg-white rounded-xl shadow p-6">
+
+                <h3 class="font-bold text-xl mb-4">
+                    Top 5 Stok Terendah
+                </h3>
+
+                <div class="space-y-4">
+
+                    @forelse($lowStockProducts as $product)
+
+                        <div class="flex justify-between items-center border-b pb-3">
+
+                            <div>
+
+                                <p class="font-semibold">
+                                    {{ $product->name }}
+                                </p>
+
+                                <p class="text-sm text-gray-500">
+                                    {{ $product->category->name }}
+                                </p>
+
+                            </div>
+
+                            <div
+                                class="bg-red-100 text-red-700 px-3 py-1 rounded-full font-semibold">
 
                                 {{ $product->stock }}
 

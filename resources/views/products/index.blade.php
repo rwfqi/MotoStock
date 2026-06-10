@@ -40,14 +40,14 @@
             <div class="bg-green-50 p-4 rounded-lg">
                 <p class="text-sm text-gray-500">Barang Tersedia</p>
                 <h3 class="text-2xl font-bold text-green-600">
-                    {{ $products->where('status','available')->count() }}
+                    {{ $products->where('stock', '>=', 10)->count() }}
                 </h3>
             </div>
 
             <div class="bg-red-50 p-4 rounded-lg">
                 <p class="text-sm text-gray-500">Stok Rendah</p>
                 <h3 class="text-2xl font-bold text-red-600">
-                    {{ $products->where('stock','<',10)->count() }}
+                    {{ $products->where('stock','<',9)->count() }}
                 </h3>
             </div>
 
@@ -86,7 +86,7 @@
                             </td>
 
                             <td class="px-4 py-3 text-center">
-                                @if($product->stock <= $product->minimum_stock)
+                                @if($product->stock < $product->minimum_stock)
 
                                     <span class="text-red-600 font-bold">
                                         {{ $product->stock }}
@@ -103,14 +103,18 @@
 
                             <td class="px-4 py-3 text-center">
 
-                                @if($product->status == 'available')
-                                    <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm">
+                                @if($product->stock > 0)
+
+                                    <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full">
                                         Tersedia
                                     </span>
+
                                 @else
-                                    <span class="bg-red-100 text-red-700 px-3 py-1 rounded-full text-sm">
+
+                                    <span class="bg-red-100 text-red-700 px-3 py-1 rounded-full">
                                         Tidak Tersedia
                                     </span>
+
                                 @endif
 
                             </td>

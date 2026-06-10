@@ -27,10 +27,9 @@ class StockOutController extends Controller
 
     public function create()
     {
-        $products = Product::where(
-            'status',
-            'available'
-        )->orderBy('name')->get();
+        $products = Product::where('stock', '>', 0)
+        ->orderBy('name')
+        ->get();
 
         return view(
             'stock-outs.create',

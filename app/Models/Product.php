@@ -16,8 +16,7 @@ class Product extends Model
         'price',
         'stock',
         'minimum_stock',
-        'image',
-        'status'
+        'image'
     ];
 
     public function category()

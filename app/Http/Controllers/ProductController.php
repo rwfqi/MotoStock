@@ -34,8 +34,6 @@ class ProductController extends Controller
     {
         $validated = $request->validate([
 
-            'product_code' => 'required|unique:products',
-
             'name' => 'required',
 
             'category_id' => 'required',
@@ -44,11 +42,49 @@ class ProductController extends Controller
 
             'stock' => 'required|numeric',
 
-            'minimum_stock' => 'required|numeric',
-
-            'status' => 'required'
+            'minimum_stock' => 'required|numeric'
 
         ]);
+
+        $category = Category::findOrFail(
+            $validated['category_id']
+        );
+
+        $lastProduct = Product::where(
+            'category_id',
+            $validated['category_id']
+        )
+        ->orderByDesc('id')
+        ->first();
+
+        if ($lastProduct) {
+
+            $parts = explode(
+            '-',
+            $lastProduct->product_code
+        );
+
+        $lastNumber = isset($parts[1])
+            ? (int) $parts[1]
+            : 0;
+
+            $nextNumber = $lastNumber + 1;
+
+        } else {
+
+            $nextNumber = 1;
+
+        }
+
+        $validated['product_code'] =
+            $category->code .
+            '-' .
+            str_pad(
+                $nextNumber,
+                3,
+                '0',
+                STR_PAD_LEFT
+            );
 
         Product::create($validated);
         
@@ -89,9 +125,7 @@ class ProductController extends Controller
 
             'price' => 'required|numeric',
 
-            'minimum_stock' => 'required|numeric',
-
-            'status' => 'required'
+            'minimum_stock' => 'required|numeric'
 
         ]);
 

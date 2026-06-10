@@ -59,22 +59,28 @@
                 Barang Keluar
             </a>
 
-            {{-- MASTER DATA --}}
-            <div class="mt-6 px-6">
-                <p class="text-xs uppercase tracking-wider text-blue-200 font-semibold">
-                    Master Data
-                </p>
-            </div>
 
-            <a href="{{ route('categories.index') }}"
-            class="block px-10 py-3 hover:bg-blue-700 transition">
-                Kategori Barang
-            </a>
+            {{-- MASTER DATA (ADMIN ONLY) --}}
+            @if(Auth::user()->role == 'admin')
 
-            <a href="{{ route('profile.edit') }}"
-            class="block px-10 py-3 hover:bg-blue-700 transition">
-                Edit Profil
-            </a>
+                <div class="mt-6 px-6">
+                    <p class="text-xs uppercase tracking-wider text-blue-200 font-semibold">
+                        Master Data
+                    </p>
+                </div>
+
+                <a href="{{ route('categories.index') }}"
+                class="block px-10 py-3 hover:bg-blue-700 transition">
+                    Kategori Barang
+                </a>
+
+                <a href="{{ route('users.index') }}"
+                class="block px-10 py-3 hover:bg-blue-700 transition">
+                    Manajemen User
+                </a>
+
+            @endif
+
 
             {{-- LAPORAN --}}
             <div class="mt-6 px-6">
@@ -93,16 +99,34 @@
                 Laporan Barang Keluar
             </a>
 
-            {{-- SISTEM --}}
+
+            {{-- SISTEM (ADMIN ONLY) --}}
+            @if(Auth::user()->role == 'admin')
+
+                <div class="mt-6 px-6">
+                    <p class="text-xs uppercase tracking-wider text-blue-200 font-semibold">
+                        Sistem
+                    </p>
+                </div>
+
+                <a href="{{ route('activity-logs.index') }}"
+                class="block px-10 py-3 hover:bg-blue-700 transition">
+                    Activity Log
+                </a>
+
+            @endif
+
+
+            {{-- AKUN --}}
             <div class="mt-6 px-6">
                 <p class="text-xs uppercase tracking-wider text-blue-200 font-semibold">
-                    Sistem
+                    Akun
                 </p>
             </div>
 
-            <a href="{{ route('activity-logs.index') }}"
+            <a href="{{ route('profile.edit') }}"
             class="block px-10 py-3 hover:bg-blue-700 transition">
-                Activity Log
+                Edit Profil
             </a>
 
         </nav>

@@ -27,6 +27,18 @@
 
             </div>
 
+            <div class="mb-4">
+                <label class="block mb-2 font-medium">
+                    Kode Kategori
+                </label>
+
+                <input
+                    type="text"
+                    name="code"
+                    value="{{ old('code', $category->code) }}"
+                    class="w-full border rounded-lg p-2">
+            </div>
+
             <div class="mb-6">
 
                 <label class="block mb-2 font-medium">

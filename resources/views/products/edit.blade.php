@@ -51,7 +51,8 @@
                     type="text"
                     name="product_code"
                     value="{{ old('product_code', $product->product_code) }}"
-                    class="w-full border rounded-lg p-3"
+                    readonly
+                    class="w-full bg-gray-200 border rounded-lg p-3"
                 >
 
                 @error('product_code')
@@ -158,32 +159,7 @@
                 >
 
             </div>
-
-            <!-- Status -->
-            <div class="mb-6">
-
-                <label class="block mb-2 font-medium">
-                    Status
-                </label>
-
-                <select
-                    name="status"
-                    class="w-full border rounded-lg p-3">
-
-                    <option value="available"
-                        {{ $product->status == 'available' ? 'selected' : '' }}>
-                        Tersedia
-                    </option>
-
-                    <option value="unavailable"
-                        {{ $product->status == 'unavailable' ? 'selected' : '' }}>
-                        Tidak Tersedia
-                    </option>
-
-                </select>
-
-            </div>
-
+            
             <button
                 type="submit"
                 class="bg-blue-600 text-white px-5 py-2 rounded-lg">

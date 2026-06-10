@@ -32,6 +32,18 @@
 
             </div>
 
+            <div class="mb-4">
+                <label class="block mb-2 font-medium">
+                    Kode Kategori
+                </label>
+
+                <input
+                    type="text"
+                    name="code"
+                    class="w-full border rounded-lg p-2"
+                    placeholder="Contoh: OLI">
+            </div>
+
             <div class="mb-6">
 
                 <label class="block mb-2 font-medium">
